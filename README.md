@@ -1,9 +1,9 @@
 # 🧭 Career Compass
 
 > AI-powered career path finder for first-year Computer Science students.  
-> Answer 10 questions → get a personalized career role + 24-month roadmap powered by Anthropic Claude.
+> Answer 10 questions → get a personalized career role + 24-month roadmap powered by Gemini Claude.
 
-![Stack](https://img.shields.io/badge/Stack-MERN-green) ![AI](https://img.shields.io/badge/AI-Anthropic%20Claude-violet) ![License](https://img.shields.io/badge/License-MIT-blue)
+![Stack](https://img.shields.io/badge/Stack-MERN-green) ![AI](https://img.shields.io/badge/AI-Gemini%20Claude-violet) ![License](https://img.shields.io/badge/License-MIT-blue)
 
 ---
 
@@ -21,12 +21,12 @@
 
 ## 🛠️ Tech Stack
 
-| Layer    | Tech                                    |
-|----------|-----------------------------------------|
+| Layer    | Tech                                          |
+| -------- | --------------------------------------------- |
 | Frontend | React 18, Vite, Tailwind CSS, React Router v6 |
-| Backend  | Node.js, Express.js                     |
-| Database | MongoDB + Mongoose (optional)           |
-| AI       | Anthropic Claude (claude-haiku-4-5)     |
+| Backend  | Node.js, Express.js                           |
+| Database | MongoDB + Mongoose (optional)                 |
+| AI       | Gemini Claude (claude-haiku-4-5)              |
 
 ---
 
@@ -35,7 +35,7 @@
 ### Prerequisites
 
 - Node.js 18+ and npm
-- An [Anthropic API key](https://console.anthropic.com) (free tier available)
+- An [Gemini API key](https://console.gemini.com) (free tier available)
 - MongoDB (optional — app works without it)
 
 ---
@@ -51,7 +51,7 @@ cp .env.example .env
 Edit `backend/.env`:
 
 ```env
-ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxx   # Required
+GEMINI_API_KEY=sk-gem-xxxxxxxxxxxx   # Required
 MONGODB_URI=mongodb://localhost:27017/career-compass   # Optional
 PORT=5000
 AI_MODEL=claude-haiku-4-5-20251001      # Cheapest; use claude-sonnet-4-6 for richer output
@@ -103,11 +103,13 @@ Visit `http://localhost:3000` and take the quiz!
 **Recommended for beginners. All three are free-tier.**
 
 #### MongoDB Atlas (free DB)
+
 1. Go to [cloud.mongodb.com](https://cloud.mongodb.com)
 2. Create a free cluster → connect → copy the connection string
 3. Replace `MONGODB_URI` in your backend env with this string
 
 #### Backend on Render
+
 1. Push your project to GitHub
 2. Go to [render.com](https://render.com) → New → Web Service
 3. Select your repo → set **Root Directory** to `backend`
@@ -120,6 +122,7 @@ Visit `http://localhost:3000` and take the quiz!
 7. Deploy → copy the Render URL (e.g. `https://career-compass-api.onrender.com`)
 
 #### Frontend on Vercel
+
 1. Go to [vercel.com](https://vercel.com) → New Project → Import from GitHub
 2. Set **Root Directory** to `frontend`
 3. Add environment variable:
@@ -151,7 +154,7 @@ career-compass/
 │   ├── routes/
 │   │   └── career.js          ← /api/career routes
 │   └── controllers/
-│       └── careerController.js ← Anthropic API call + prompt engineering
+│       └── careerController.js ← Gemini API call + prompt engineering
 └── frontend/
     ├── index.html
     ├── vite.config.js
@@ -176,26 +179,31 @@ career-compass/
 ## 🎨 Customization
 
 ### Change the questions
+
 Edit `backend/data/questions.js` — each question has an `id`, a `question` string, and 4 `options` (each with `id` and `text`).
 
 ### Change the AI model
+
 In `backend/.env`:
+
 ```
 AI_MODEL=claude-haiku-4-5-20251001   # Fast & cheap
 AI_MODEL=claude-sonnet-4-6           # Richer, more nuanced output
 ```
 
 ### Change the number of questions
+
 Update `backend/data/questions.js` and the validation check in `careerController.js` (line: `answers.length < 10`).
 
 ### Adjust the prompt / roadmap format
+
 The full AI prompt is in `backend/controllers/careerController.js` inside `analyzeCareer`. The JSON schema in the prompt controls what the AI returns — you can add fields like `booksToRead`, `youtubeChannels`, etc.
 
 ---
 
-## 🔑 Getting a Free Anthropic API Key
+## 🔑 Getting a Free Gemini API Key
 
-1. Go to [console.anthropic.com](https://console.anthropic.com)
+1. Go to [console.gemini.com](https://console.gemini.com)
 2. Sign up → go to API Keys → Create Key
 3. Free tier includes generous usage for testing
 4. `claude-haiku-4-5-20251001` is the cheapest model — ideal for this use case
@@ -204,13 +212,13 @@ The full AI prompt is in `backend/controllers/careerController.js` inside `analy
 
 ## 🐛 Common Issues
 
-| Problem | Fix |
-|---------|-----|
-| `ECONNREFUSED` on frontend | Make sure backend is running on port 5000 |
-| `Invalid API key` error | Check `ANTHROPIC_API_KEY` in `backend/.env` |
-| MongoDB warning on startup | Normal — app works without MongoDB, results just won't be saved |
-| Quiz loads but analyze fails | Check backend logs — usually an API key or JSON parse issue |
-| Blank results page | Navigated directly to `/results` — go through the quiz first |
+| Problem                      | Fix                                                             |
+| ---------------------------- | --------------------------------------------------------------- |
+| `ECONNREFUSED` on frontend   | Make sure backend is running on port 5000                       |
+| `Invalid API key` error      | Check `GEMINI_API_KEY` in `backend/.env`                        |
+| MongoDB warning on startup   | Normal — app works without MongoDB, results just won't be saved |
+| Quiz loads but analyze fails | Check backend logs — usually an API key or JSON parse issue     |
+| Blank results page           | Navigated directly to `/results` — go through the quiz first    |
 
 ---
 
