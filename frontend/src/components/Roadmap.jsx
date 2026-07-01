@@ -1,54 +1,81 @@
 const PHASE_CLASSES = {
-  violet: 'phase-violet',
-  blue: 'phase-blue',
-  cyan: 'phase-cyan',
-  green: 'phase-green',
-  gold: 'phase-gold'
+  violet: "phase-violet",
+  blue: "phase-blue",
+  cyan: "phase-cyan",
+  green: "phase-green",
+  gold: "phase-gold",
 };
 
 const PHASE_DOT_COLORS = {
-  violet: '#7d4fff',
-  blue: '#5b6af7',
-  cyan: '#00d4ff',
-  green: '#10b981',
-  gold: '#fbbf24'
+  violet: "#7c6fff",
+  blue: "#5b6af7",
+  cyan: "#00d4ff",
+  green: "#10b981",
+  gold: "#f59e0b",
 };
 
 function PhaseCard({ phase, switchPaths }) {
-  const colorKey = phase.colorKey || 'violet';
+  const colorKey = phase.colorKey || "violet";
   const phaseClass = PHASE_CLASSES[colorKey] || PHASE_CLASSES.violet;
-  const dotColor = PHASE_DOT_COLORS[colorKey] || '#7d4fff';
-
-  // Switch paths that branch FROM this phase
+  const dotColor = PHASE_DOT_COLORS[colorKey] || "#7c6fff";
   const branches = (switchPaths || []).filter((sp) => sp.fromPhase === phase.phase);
 
   return (
     <div className="relative">
-      {/* Phase card */}
-      <div className={`glass-card p-5 w-full ${phaseClass}`} style={{ borderColor: `${dotColor}30` }}>
-        {/* Header row */}
-        <div className="flex items-start gap-4 mb-4">
-          {/* Phase number badge */}
+      <div
+        className={`pf-card ${phaseClass}`}
+        style={{ borderColor: `${dotColor}30`, padding: 24, marginBottom: 0 }}
+      >
+        <div style={{ display: "flex", alignItems: "flex-start", gap: 16, marginBottom: 16 }}>
           <div
-            className="w-10 h-10 min-w-10 rounded-full flex items-center justify-center text-sm font-bold font-display shrink-0"
-            style={{ background: `${dotColor}25`, color: dotColor, border: `1.5px solid ${dotColor}` }}
+            style={{
+              width: 40,
+              height: 40,
+              minWidth: 40,
+              borderRadius: "50%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 14,
+              fontWeight: 800,
+              background: `${dotColor}25`,
+              color: dotColor,
+              border: `1.5px solid ${dotColor}`,
+            }}
           >
             {phase.phase}
           </div>
 
-          <div className="flex-1">
-            <div className="flex items-center justify-between flex-wrap gap-2 mb-1">
-              <h3 className="font-display font-bold text-white text-lg leading-tight">{phase.title}</h3>
+          <div style={{ flex: 1 }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: 8,
+                marginBottom: 4,
+              }}
+            >
+              <h3 style={{ fontSize: 17, fontWeight: 700, color: "var(--foreground)" }}>
+                {phase.title}
+              </h3>
               <span
-                className="text-xs font-semibold px-2.5 py-1 rounded-full"
-                style={{ background: `${dotColor}15`, color: dotColor, border: `1px solid ${dotColor}40` }}
+                style={{
+                  fontSize: 11,
+                  fontWeight: 600,
+                  padding: "4px 10px",
+                  borderRadius: "var(--radius-xl)",
+                  background: `${dotColor}15`,
+                  color: dotColor,
+                  border: `1px solid ${dotColor}40`,
+                }}
               >
                 {phase.duration}
               </span>
             </div>
 
-            {/* Skills */}
-            <div className="flex flex-wrap gap-1.5 mt-2">
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
               {phase.skills.map((skill) => (
                 <span key={skill} className="skill-chip">
                   {skill}
@@ -58,27 +85,61 @@ function PhaseCard({ phase, switchPaths }) {
           </div>
         </div>
 
-        {/* Milestone */}
         <div
-          className="flex items-start gap-2.5 p-3 rounded-xl mb-3"
-          style={{ background: `${dotColor}10`, border: `1px solid ${dotColor}20` }}
+          style={{
+            display: "flex",
+            alignItems: "flex-start",
+            gap: 10,
+            padding: 12,
+            borderRadius: "var(--radius-lg)",
+            background: `${dotColor}10`,
+            border: `1px solid ${dotColor}20`,
+            marginBottom: 12,
+          }}
         >
-          <span className="text-base mt-0.5">🎯</span>
+          <span style={{ fontSize: 16 }}>🎯</span>
           <div>
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-0.5">Milestone</p>
-            <p className="text-sm text-slate-200">{phase.milestone}</p>
+            <p
+              style={{
+                fontSize: 11,
+                fontWeight: 600,
+                color: "var(--muted-foreground)",
+                textTransform: "uppercase",
+                letterSpacing: "0.05em",
+                marginBottom: 2,
+              }}
+            >
+              Milestone
+            </p>
+            <p style={{ fontSize: 14, color: "var(--foreground)" }}>{phase.milestone}</p>
           </div>
         </div>
 
-        {/* Resources */}
         <div>
-          <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Resources</p>
-          <div className="flex flex-wrap gap-1.5">
+          <p
+            style={{
+              fontSize: 11,
+              fontWeight: 600,
+              color: "var(--muted-foreground)",
+              textTransform: "uppercase",
+              letterSpacing: "0.05em",
+              marginBottom: 8,
+            }}
+          >
+            Resources
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
             {phase.resources.map((r) => (
               <span
                 key={r}
-                className="text-xs px-2 py-0.5 rounded-md text-slate-300"
-                style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
+                style={{
+                  fontSize: 12,
+                  padding: "3px 8px",
+                  borderRadius: "var(--radius-md)",
+                  color: "var(--secondary-foreground)",
+                  background: "rgba(255,255,255,0.04)",
+                  border: "1px solid var(--border)",
+                }}
               >
                 {r}
               </span>
@@ -87,9 +148,8 @@ function PhaseCard({ phase, switchPaths }) {
         </div>
       </div>
 
-      {/* Switch path branches */}
       {branches.length > 0 && (
-        <div className="mt-3 ml-10 space-y-2">
+        <div style={{ marginTop: 12, marginLeft: 40 }}>
           {branches.map((sp) => (
             <SwitchPathBranch key={sp.role} switchPath={sp} />
           ))}
@@ -101,32 +161,21 @@ function PhaseCard({ phase, switchPaths }) {
 
 function SwitchPathBranch({ switchPath }) {
   return (
-    <div className="flex items-start gap-3">
-      {/* Horizontal branch line */}
-      <div className="flex flex-col items-center mt-4">
-        <div className="h-px w-8 bg-gradient-to-r from-red-400/60 to-transparent" />
-      </div>
-
-      {/* Switch card */}
-      <div
-        className="flex-1 rounded-xl p-3 border"
-        style={{
-          background: 'rgba(248, 113, 113, 0.06)',
-          borderColor: 'rgba(248, 113, 113, 0.25)'
-        }}
-      >
-        <div className="flex items-center gap-2 mb-1.5">
-          <span className="text-base">{switchPath.emoji}</span>
-          <span className="text-sm font-bold text-red-300">Switch → {switchPath.role}</span>
+    <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 8 }}>
+      <div style={{ width: 32, height: 1, background: "rgba(248,113,113,0.5)", marginTop: 20 }} />
+      <div className="switch-path-card" style={{ flex: 1 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
+          <span>{switchPath.emoji}</span>
+          <span style={{ fontSize: 14, fontWeight: 700, color: "#fca5a5" }}>
+            Switch → {switchPath.role}
+          </span>
         </div>
-        <p className="text-xs text-slate-400 mb-2">{switchPath.description}</p>
-        <div className="flex flex-wrap gap-1">
+        <p style={{ fontSize: 13, color: "var(--secondary-foreground)", marginBottom: 8 }}>
+          {switchPath.description}
+        </p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
           {switchPath.additionalSkills.map((s) => (
-            <span
-              key={s}
-              className="text-xs px-2 py-0.5 rounded-full"
-              style={{ background: 'rgba(248,113,113,0.08)', border: '1px solid rgba(248,113,113,0.25)', color: '#fca5a5' }}
-            >
+            <span key={s} className="switch-skill-chip">
               + {s}
             </span>
           ))}
@@ -137,18 +186,12 @@ function SwitchPathBranch({ switchPath }) {
 }
 
 function PhaseConnector({ colorKey }) {
-  const dotColor = PHASE_DOT_COLORS[colorKey] || '#7d4fff';
+  const dotColor = PHASE_DOT_COLORS[colorKey] || "#7c6fff";
   return (
     <div
       className="phase-connector"
       style={{ background: `linear-gradient(to bottom, ${dotColor}80, transparent)` }}
-    >
-      <style>{`
-        .dynamic-connector::after {
-          border-color: ${dotColor} !important;
-        }
-      `}</style>
-    </div>
+    />
   );
 }
 
@@ -156,15 +199,23 @@ export default function Roadmap({ roadmap, switchPaths }) {
   if (!roadmap || roadmap.length === 0) return null;
 
   return (
-    <div className="relative max-w-3xl mx-auto">
-      {/* Legend */}
-      <div className="flex items-center gap-6 mb-6 text-xs text-slate-500">
-        <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-violet-500" />
+    <div style={{ position: "relative", maxWidth: 720, margin: "0 auto" }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 24,
+          marginBottom: 24,
+          fontSize: 12,
+          color: "var(--muted-foreground)",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div style={{ width: 12, height: 12, borderRadius: "50%", background: "var(--primary)" }} />
           <span>Main Path</span>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-red-400" />
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div style={{ width: 12, height: 12, borderRadius: "50%", background: "#f87171" }} />
           <span>Career Switch Option</span>
         </div>
       </div>
@@ -173,20 +224,30 @@ export default function Roadmap({ roadmap, switchPaths }) {
         <div key={phase.phase}>
           <PhaseCard phase={phase} switchPaths={switchPaths} />
           {index < roadmap.length - 1 && (
-            <PhaseConnector colorKey={roadmap[index + 1]?.colorKey || 'violet'} />
+            <PhaseConnector colorKey={roadmap[index + 1]?.colorKey || "violet"} />
           )}
         </div>
       ))}
 
-      {/* Finish node */}
       <div
-        className="mt-6 flex items-center justify-center gap-3 p-4 rounded-2xl border"
-        style={{ background: 'rgba(251,191,36,0.06)', borderColor: 'rgba(251,191,36,0.3)' }}
+        style={{
+          marginTop: 24,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 12,
+          padding: 20,
+          borderRadius: "var(--radius-xl)",
+          background: "rgba(245, 158, 11, 0.06)",
+          border: "1px solid rgba(245, 158, 11, 0.25)",
+        }}
       >
-        <span className="text-2xl">🏆</span>
+        <span style={{ fontSize: 28 }}>🏆</span>
         <div>
-          <p className="font-display font-bold text-amber-300 text-lg">Goal Unlocked</p>
-          <p className="text-sm text-slate-400">You're job-ready. Start applying!</p>
+          <p style={{ fontSize: 18, fontWeight: 800, color: "#fde68a" }}>Goal Unlocked</p>
+          <p style={{ fontSize: 14, color: "var(--secondary-foreground)" }}>
+            You&apos;re job-ready. Start applying!
+          </p>
         </div>
       </div>
     </div>

@@ -1,13 +1,13 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import Landing from './pages/Landing';
-import Quiz from './pages/Quiz';
-import Results from './pages/Results';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Landing from "./pages/Landing";
+import Quiz from "./pages/Quiz";
+import Results from "./pages/Results";
 
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-night font-body text-slate-100">
+      <div className="pathforge-app">
         <Navbar />
         <Routes>
           <Route path="/" element={<Landing />} />

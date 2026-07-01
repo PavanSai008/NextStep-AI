@@ -1,19 +1,37 @@
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
+import Icon from "./Icon";
+
+const NAV_LINKS = [
+  { label: "Features", href: "#features" },
+  { label: "How it works", href: "#how-it-works" },
+  { label: "Roadmaps", href: "#features" },
+  { label: "Success Stories", href: "#testimonials" },
+];
 
 export default function Navbar() {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 backdrop-blur-md bg-night/80">
-      <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2">
-          <span className="text-lg font-bold font-display gradient-text tracking-wide">
-            Career Compass
-          </span>
+    <nav className="pf-navbar">
+      <Link to="/" className="logo">
+        <div className="logo-icon">
+          <Icon icon="lucide:zap" size={16} color="#fff" />
+        </div>
+        PathForge
+      </Link>
+
+      <ul className="nav-links">
+        {NAV_LINKS.map((link) => (
+          <li key={link.label}>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+
+      <div className="nav-actions">
+        <Link to="/quiz" className="btn-ghost">
+          Sign in
         </Link>
-        <Link
-          to="/quiz"
-          className="text-sm font-semibold text-violet-400 hover:text-violet-300 transition-colors"
-        >
-          Take the Quiz →
+        <Link to="/quiz" className="btn-primary">
+          Get started free
         </Link>
       </div>
     </nav>
